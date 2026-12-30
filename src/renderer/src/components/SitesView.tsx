@@ -325,6 +325,16 @@ export function SitesView(props: Props): React.JSX.Element {
     props.onToast(ok ? '站点地址已复制' : '复制失败', ok ? 'success' : 'error')
   }
 
+  /** 复制单把 API Key 到剪贴板；空 key 直接提示，不复制占位文案。 */
+  const copyKey = async (key: string): Promise<void> => {
+    if (!key) {
+      props.onToast('该 Key 没有内容', 'error')
+      return
+    }
+    const ok = await copyText(key)
+    props.onToast(ok ? 'Key 已复制' : '复制失败', ok ? 'success' : 'error')
+  }
+
   const confirmRemoveSite = async (site: Site): Promise<void> => {
     const ok = await confirm({
       title: '移除站点？',
@@ -859,7 +869,7 @@ export function SitesView(props: Props): React.JSX.Element {
                       )}
                     </div>
 
-                    {/* Key 详情：key 原文（站点可能已脱敏）+ 分组 + 额度状态 */}
+                    {/* Key 详情：key 原文（站点可能已脱敏，裸 key 已补 sk- 前缀）+ 分组 + 额度状态 */}
                     {keyLists[account.id] && !keyLists[account.id].loading && (
                       <div className="key-panel">
                         {keyLists[account.id].error ? (
@@ -879,6 +889,15 @@ export function SitesView(props: Props): React.JSX.Element {
                               <span className="key-value" title={k.key || '站点未返回 key'}>
                                 {k.key || '（站点未返回 key）'}
                               </span>
+                              <button
+                                className="icon-btn tiny key-copy"
+                                onClick={() => void copyKey(k.key)}
+                                disabled={!k.key}
+                                title={k.key ? '复制 Key' : '站点未返回 key'}
+                                aria-label="复制 Key"
+                              >
+                                <Copy size={12} />
+                              </button>
                               <span className="stat">
                                 {k.unlimitedQuota
                                   ? '不限额度'

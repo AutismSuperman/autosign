@@ -147,7 +147,7 @@ export interface CheckinReceipt {
 export interface ApiKey {
   id: string
   name: string
-  /** 站点返回的 key（可能已脱敏），为空表示站点未返回。 */
+  /** 站点返回的 key（可能已脱敏，裸 key 已按 New API 约定补 sk- 前缀），为空表示站点未返回。 */
   key: string
   /** 分组（站点用于计费/限流的策略组），空字符串表示未分组。 */
   group: string

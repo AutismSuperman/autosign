@@ -40,8 +40,10 @@ export function pickTokenItems(payload: unknown): Record<string, unknown>[] {
 /**
  * 把站点条目转成界面用的 ApiKey。
  *
- * 字段兼容：New API 的 key 字段通常是脱敏的（sk-xxxx****xxxx），
- * 只有新建时返回完整值。这里原样展示站点给了什么，不猜、不拼接。
+ * New API 的 /api/token/ 列表接口返回的 key **不带 `sk-` 前缀**（上游 Android
+ * 端同样补上，见 SettingsView.normKey），而站点/客户端实际使用的 Key 是
+ * `sk-<key>`。这里统一补全，避免界面显示「少了前缀」的半截 Key；
+ * 站点给的值若自带 `sk-` 或已脱敏（含 `*`），保持原样，不重复加前缀。
  */
 export function normalizeToken(raw: Record<string, unknown>, index: number): ApiKey {
   const str = (v: unknown): string | undefined =>
@@ -52,11 +54,14 @@ export function normalizeToken(raw: Record<string, unknown>, index: number): Api
   }
   const bool = (v: unknown): boolean => v === true || v === 1
 
+  const rawKey = str(raw.key) ?? ''
+  // 已带 sk- 前缀或已脱敏的 key 原样保留；裸 key 补上 sk- 前缀
+  const key = rawKey && !rawKey.startsWith('sk-') && !rawKey.includes('*') ? `sk-${rawKey}` : rawKey
+
   return {
     id: String(raw.id ?? raw.token_id ?? index),
     name: str(raw.name) ?? `Key ${index + 1}`,
-    // 站点的 key 一般已脱敏；没有就显示占位，不编造
-    key: str(raw.key) ?? '',
+    key,
     group: str(raw.group) ?? '',
     userId: num(raw.user_id),
     status: bool(raw.status),

@@ -93,6 +93,20 @@ check('缺 key 时留空不编造', noKey.key === '', JSON.stringify(noKey.key))
 check('缺分组时为空字符串', noKey.group === '')
 check('缺 status 视为禁用', noKey.status === false)
 
+// ---- 裸 key 补 sk- 前缀（New API 列表接口返回的 key 不带前缀） ----
+const bare = normalizeToken({ id: 2, name: 'cc', key: 'demo-bare-key-0001' }, 0)
+check(
+  '裸 key 自动补 sk- 前缀',
+  bare.key === 'sk-demo-bare-key-0001',
+  bare.key
+)
+const prefixed = normalizeToken({ id: 3, key: 'sk-abc123' }, 0)
+check('已带 sk- 前缀不重复添加', prefixed.key === 'sk-abc123', prefixed.key)
+const masked = normalizeToken({ id: 4, key: 'abc***xyz' }, 0)
+check('已脱敏的 key 不加前缀', masked.key === 'abc***xyz', masked.key)
+const maskedSk = normalizeToken({ id: 5, key: 'sk-a****z' }, 0)
+check('带前缀且脱敏的 key 原样保留', maskedSk.key === 'sk-a****z', maskedSk.key)
+
 const disabled = normalizeToken({ id: 1, status: 0 }, 0)
 check('status 数字 0 视为禁用', disabled.status === false)
 

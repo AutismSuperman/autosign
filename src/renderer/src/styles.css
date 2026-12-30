@@ -1264,7 +1264,7 @@ html.theme-switching *::after {
   min-width: 80px;
 }
 
-/* key 原文：等宽字体、可横向滚动，不换行打断 */
+/* key 原文：等宽字体、完整展示（允许换行，不截断）；可整段选中 */
 .key-value {
   flex: 1;
   min-width: 160px;
@@ -1275,10 +1275,14 @@ html.theme-switching *::after {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 2px 7px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
   user-select: all;
+}
+
+.key-copy {
+  flex: 0 0 22px;
 }
 
 .key-error {
