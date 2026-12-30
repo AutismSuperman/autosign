@@ -10,6 +10,8 @@
  *   mac      macOS 主图标：1024 画布上方块占 824（系统图标网格），带柔和投影
  *   win      Windows/Linux 主图标：满幅圆角方块（任务栏/资源管理器不遮罩，留白会显小）
  *   compact  16–32px 小尺寸：只保留加粗对勾，小尺寸下环+箭头会糊成一团
+ *   tray     Windows/Linux 托盘：同一渐变方块 + 内高光/描边/对勾投影，
+ *            16–32px 下比主图标更紧凑、比纯对勾更有层次
  *   template macOS 菜单栏：22pt 单色模板图，纯黑 + alpha，由系统按亮暗主题着色
  *
  * 光栅化交给 Chromium（scripts/icon-render.cjs）：SVG 是矢量源，
@@ -133,22 +135,71 @@ function colorSvg({ box, shadow, compact }) {
 function templateSvg() {
   const body = glyph({
     cx: 11,
-    cy: 11.3,
+    cy: 11,
     R: 7.35,
-    W: 2.05,
-    headLen: 4.1,
-    headHalf: 2.25,
-    headRound: 0.85,
-    checkW: 2.35,
+    W: 1.6,
+    headLen: 3.2,
+    headHalf: 1.75,
+    headRound: 0.6,
+    checkW: 1.9,
     checkPts: [
-      [8.51, 11.67],
-      [10.36, 13.52],
-      [13.75, 9.37]
+      [8.5, 11.15],
+      [10.25, 12.9],
+      [13.65, 8.85]
     ],
     color: '#000'
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
   ${body}
+</svg>
+`
+}
+
+/**
+ * Windows/Linux 托盘图标：16–32px 下仍是圆角方块 + 对勾，
+ * 但补了内高光、渐变描边、斜向高光带与对勾投影，比旧版平涂更有质感。
+ * 四周留 44/1024 的边距，让圆角在 16px 下不被裁切、在浅色任务栏上也有边界。
+ */
+function traySvg() {
+  const inset = 44
+  const x = inset
+  const w = 1024 - inset * 2
+  const rx = Math.round(w * 0.22)
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="${x}" y1="${x}" x2="${x + w}" y2="${x + w}">
+      <stop offset="0" stop-color="#3D8BFF"/>
+      <stop offset="0.46" stop-color="#5A6CF5"/>
+      <stop offset="1" stop-color="#9B4DF5"/>
+    </linearGradient>
+    <radialGradient id="hl" gradientUnits="userSpaceOnUse" cx="${x + w * 0.25}" cy="${x + w * 0.12}" r="${w * 0.68}">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="0.52" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="512" y1="${x + w * 0.40}" x2="512" y2="${x + w}">
+      <stop offset="0" stop-color="#0d0438" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d0438" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="${x}" y1="${x}" x2="${x + w}" y2="${x + w}">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.58"/>
+      <stop offset="0.40" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.24"/>
+    </linearGradient>
+    <clipPath id="sq"><rect x="${x}" y="${x}" width="${w}" height="${w}" rx="${rx}"/></clipPath>
+    <filter id="cs" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#08124a" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+  <rect x="${x}" y="${x}" width="${w}" height="${w}" rx="${rx}" fill="url(#bg)"/>
+  <g clip-path="url(#sq)">
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#hl)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#shade)"/>
+    <path d="M ${x} ${x + w * 0.46} Q ${x + w * 0.5} ${x + w * 0.32} ${x + w} ${x + w * 0.42} L ${x + w} ${x} L ${x} ${x} Z" fill="#ffffff" fill-opacity="0.075"/>
+  </g>
+  <rect x="${x + 7}" y="${x + 7}" width="${w - 14}" height="${w - 14}" rx="${rx - 7}" fill="none" stroke="url(#rim)" stroke-width="10"/>
+  <path d="M ${x + w * 0.06} ${x + w * 0.50} C ${x + w * 0.34} ${x + w * 0.27} ${x + w * 0.68} ${x + w * 0.22} ${x + w * 0.94} ${x + w * 0.34}" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="${w * 0.045}" stroke-linecap="round"/>
+  <path d="M ${x + w * 0.275} ${x + w * 0.475} L ${x + w * 0.412} ${x + w * 0.612} L ${x + w * 0.652} ${x + w * 0.329}" fill="none" stroke="#ffffff" stroke-width="128" stroke-linecap="round" stroke-linejoin="round" filter="url(#cs)"/>
 </svg>
 `
 }
@@ -160,6 +211,7 @@ const JOB = [
   { key: 'mac', file: 'mac.svg', sizes: [1024, 512, 256, 128, 64, 32, 16] },
   { key: 'win', file: 'win.svg', sizes: [256, 128, 64, 48, 40] },
   { key: 'compact', file: 'compact.svg', sizes: [32, 24, 20, 16] },
+  { key: 'tray', file: 'tray.svg', sizes: [32, 24, 20, 16] },
   { key: 'template', file: 'template.svg', sizes: [44, 22] }
 ]
 
@@ -243,6 +295,7 @@ function main() {
     'mac.svg': colorSvg({ box: MAC_BOX, shadow: true, compact: false }),
     'win.svg': colorSvg({ box: FULL_BOX, shadow: false, compact: false }),
     'compact.svg': colorSvg({ box: FULL_BOX, shadow: false, compact: true }),
+    'tray.svg': traySvg(),
     'template.svg': templateSvg()
   }
   for (const [name, svg] of Object.entries(svgs)) writeFileSync(join(gen, name), svg)
@@ -317,8 +370,8 @@ function assemble() {
   const icns = icnsBuffer(Object.fromEntries([16, 32, 64, 128, 256, 512, 1024].map((s) => [s, pngOf('mac', s)])))
   writeFileSync(join(build, 'icon.icns'), icns)
 
-  // Windows 托盘：按 DPI 提供 16/20/24/32 物理像素
-  for (const size of [16, 20, 24, 32]) writeFileSync(join(res, `tray-${size}.png`), pngOf('compact', size))
+  // Windows 托盘：按 DPI 提供 16/20/24/32 物理像素（独立 tray 变体，层次更丰富）
+  for (const size of [16, 20, 24, 32]) writeFileSync(join(res, `tray-${size}.png`), pngOf('tray', size))
 
   // macOS 菜单栏：@1x 22px + @2x 44px，Electron 按文件名自动装载两档
   writeFileSync(join(res, 'trayTemplate.png'), pngOf('template', 22))

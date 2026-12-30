@@ -28,36 +28,6 @@ export const CATALOG: CatalogEntry[] = [
     providers: ['github']
   },
   {
-    id: 'gorouter',
-    name: 'GoRouter',
-    baseUrl: 'https://gorouter.app',
-    affUrl: 'https://gorouter.app/sign-up?aff=Dr35',
-    mode: 'LOGIN_GRANT',
-    note: 'Claude Opus 4.8 / Claude Opus 5；登录即得',
-    provider: 'github',
-    providers: ['github']
-  },
-  {
-    id: 'seekai',
-    name: 'SeekAI',
-    baseUrl: 'https://seekai.cc',
-    affUrl: 'https://seekai.cc/sign-up?aff=sxto',
-    mode: 'BUTTON',
-    note: 'New API 系，签到需 Turnstile',
-    provider: 'github',
-    providers: ['github']
-  },
-  {
-    id: 'kktoken',
-    name: 'KKtoken AI',
-    baseUrl: 'https://kktoken.cc',
-    affUrl: 'https://kktoken.cc/sign-up?aff=BpDr',
-    mode: 'BUTTON',
-    note: 'Claude Opus 4.8 / Claude Opus 5；有签到按钮',
-    provider: 'github',
-    providers: ['github']
-  },
-  {
     id: 'anyrouter',
     name: 'AnyRouter',
     baseUrl: 'https://anyrouter.top',

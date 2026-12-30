@@ -47,7 +47,7 @@ const RETRY_GAP_MS = 1_000
 /**
  * 同一个站点两次取令牌之间的最小间隔。
  *
- * 真机实测（本机 2026-11，kktoken.cc）：同一分区连续串行取 3 次，
+ * 真机实测（本机 2026-11）：同一分区连续串行取 3 次，
  * 第 1 次被判「需要人工交互」、后两次成功 —— 串行并不能避免风控，
  * 问题在于「短时间内同一 sitekey 反复起挂件」。Cloudflare 会把它当成
  * 异常流量，先降级成强制交互，再升级成 300030。
@@ -94,7 +94,7 @@ const DEADLINE_MS =
  * 不要覆盖 User-Agent。
  *
  * 实测（本机 2026-10）：给分区设自定义 UA（伪装成普通 Chrome）后，
- * seekai.cc 直接 ERR_FAILED 且 Turnstile 永远不出 token；保持 Electron 默认 UA
+ * 部分站点直接 ERR_FAILED 且 Turnstile 永远不出 token；保持 Electron 默认 UA
  * 反而能在十余秒内拿到真实令牌。原因是自定义 UA 与 navigator.userAgentData
  * 暴露的品牌/版本不一致，被 Turnstile 判定为环境异常。
  * 因此这里刻意不调用 setUserAgent。

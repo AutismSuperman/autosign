@@ -30,6 +30,8 @@ export interface StatusResultDto {
   ok: boolean
   available?: number
   used?: number
+  /** 站点用户分组（/api/user/self 的 group），未返回时为空。 */
+  group?: string
   checkedToday?: boolean
   error?: string
 }

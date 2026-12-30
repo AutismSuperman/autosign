@@ -125,6 +125,23 @@ function selfUser(payload: unknown): Record<string, unknown> | null {
   return user ?? inner
 }
 
+/**
+ * 从 /api/user/self 响应中取用户分组。
+ *
+ * New API 把分组放在用户对象的 `group` 字段（如 default / vip / svip）；
+ * 少数分支叫 `user_group` / `group_name`，一并兼容。取不到时返回 undefined，
+ * 界面不展示空分组，也不编造「默认」。
+ */
+export function selfGroup(payload: unknown): string | undefined {
+  const user = selfUser(payload)
+  if (!user) return undefined
+  for (const key of ['group', 'user_group', 'group_name'] as const) {
+    const v = user[key]
+    if (typeof v === 'string' && v.trim()) return v.trim()
+  }
+  return undefined
+}
+
 /** 读取账号当前额度与签到状态。 */
 export async function readStatus(
   site: Site,
@@ -238,6 +255,7 @@ export async function readStatus(
       ok: true,
       available: availableUsd,
       used: usedUsd,
+      group: selfGroup(json),
       checkedToday,
       siteChecked,
       siteReward,

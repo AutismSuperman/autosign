@@ -799,6 +799,11 @@ export function SitesView(props: Props): React.JSX.Element {
                           {money(status?.used)}
                         </b>
                       </span>
+                      {status?.group && (
+                        <span className="stat" title="站点分配的用户分组">
+                          分组 <b className="group-name">{status.group}</b>
+                        </span>
+                      )}
                       <span className="stat" title={checkin.hint}>
                         签到{' '}
                         <b className={checkin.stale ? 'amount muted' : checkin.reward ? 'amount ok' : undefined}>

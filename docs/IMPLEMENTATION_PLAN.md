@@ -49,7 +49,7 @@
 | TypeScript 类型检查（主进程 + 渲染进程） | 通过，0 错误 |
 | 生产构建 `electron-vite build` | 通过，三个 bundle 均生成 |
 | 冒烟测试：窗口创建、`.shell` 渲染、`window.api` 桥接、IPC 往返 | 通过 |
-| 端到端：真实网络探测 `seekai.cc` | 通过，识别为 `NEWAPI` / `BUTTON` / Turnstile 开启 |
+| 端到端：真实网络探测内置站点 | 通过，识别为 `NEWAPI` / `BUTTON` / Turnstile 开启 |
 | 端到端：添加站点 → 加密落盘 → 重启后读回 → 界面渲染卡片 | 通过 |
 | 端到端：侧栏折叠 / 展开往返 | 通过 |
 | **端到端：隐藏窗口取真实 Turnstile 令牌** | 通过，7.2 秒取得 794 字符令牌 |
@@ -111,9 +111,9 @@ Node 的 `fetch`（undici）不暴露底层 socket 与完整响应头控制，�
 
 | 模式 | 含义 | 代表站点 |
 |---|---|---|
-| `BUTTON` | 有 `POST /api/user/checkin`，点按钮领取 | SeekAI、KKtoken、JustDoWork |
+| `BUTTON` | 有 `POST /api/user/checkin`，点按钮领取 | JustDoWork |
 | `RELOGIN` | 无签到端点，当日额度由登录动作发放 | AgentRouter、AnyRouter |
-| `LOGIN_GRANT` | 登录即得，只需核验当日回执 | GoRouter |
+| `LOGIN_GRANT` | 登录即得，只需核验当日回执 | 自定义站点 |
 | `WEB_ONLY` | 只能网页人工处理 | 自定义站点兜底 |
 
 把模式写成数据而不是代码分支，加站点时只改 `catalog.ts` 一行，

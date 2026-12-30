@@ -168,6 +168,8 @@ export interface QuotaSnapshot {  at: number
   ok: boolean
   available?: number
   used?: number
+  /** 站点分配给该账号的用户分组（/api/user/self 的 group），未返回时为空。 */
+  group?: string
   todayUsed?: number
   checkedToday?: boolean
   /** 站点侧核对确认今日已有签到记录（登录即发放型站点的最终判据）。 */

@@ -5,7 +5,7 @@ import { mergeSetCookies } from '../net/waf'
 /**
  * 邮箱 / 用户名 + 密码登录。
  *
- * New API 系站点（AgentRouter、SeekAI、KKtoken 等）原生支持
+ * New API 系站点（AgentRouter 等）原生支持
  * `POST /api/user/login`，参数是 `{ username, password }`，
  * `username` 字段既能填用户名也能填邮箱。这条路不需要打开任何窗口，
  * 也不需要 OAuth —— 适合没有第三方账号、或不想授权 OAuth 的用户。

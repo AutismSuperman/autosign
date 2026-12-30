@@ -131,7 +131,7 @@ function makeDeps(overrides = {}) {
 // 7) 非重登站点直接拒绝
 {
   const { deps, calls } = makeDeps()
-  const r = await reloginCheckin({ ...site, baseUrl: 'https://seekai.cc' }, account, deps)
+  const r = await reloginCheckin({ ...site, baseUrl: 'https://relay.example.com' }, account, deps)
   check('非 RELOGIN 站点不支持重登', r.ok === false && calls.logout === 0, r.message)
 }
 

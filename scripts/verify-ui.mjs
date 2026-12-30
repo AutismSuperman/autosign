@@ -178,13 +178,13 @@ await ev(`(() => {
   const input = document.querySelector('.catalog-search input')
   const proto = Object.getPrototypeOf(input)
   const desc = Object.getOwnPropertyDescriptor(proto, 'value')
-  desc.set.call(input, 'seek')
+  desc.set.call(input, 'agent')
   input.dispatchEvent(new Event('input', { bubbles: true }))
 })()`)
 await sleep(600)
 const filtered = await ev(`document.querySelectorAll('.catalog-card').length`)
 const filteredName = await ev(`document.querySelector('.catalog-name')?.textContent || ''`)
-ck('搜索可过滤', filtered === 1 && filteredName === 'SeekAI', `过滤后 ${filtered} 张，首个=${filteredName}`)
+ck('搜索可过滤', filtered === 1 && filteredName === 'AgentRouter', `过滤后 ${filtered} 张，首个=${filteredName}`)
 
 // 选中卡片
 await ev(`document.querySelector('.catalog-card')?.click()`)
@@ -205,7 +205,7 @@ ck('添加后对话框关闭', modalGone)
 ck('站点已添加并渲染卡片', cards === 1, `${cards} 张卡片`)
 ck('站点卡片不再展示目录说明', (await ev(`document.querySelectorAll('.site-card .site-note').length`)) === 0)
 const cardText = await ev(`JSON.stringify({url:document.querySelector('.site-url')?.textContent||'', head:document.querySelector('.site-head')?.innerText||'', btns:[...document.querySelectorAll('.site-card .btn')].map(b=>b.textContent.trim())})`)
-ck('站点卡片显示域名', cardText.includes('seekai'), cardText)
+ck('站点卡片显示域名', cardText.includes('agentrouter'), cardText)
 
 // --- 检索控件（替代原先的站点排序下拉）---
 ck('顶部不再有站点排序下拉', (await ev(`document.querySelectorAll('.topbar .sort-control').length`)) === 0)
@@ -220,7 +220,7 @@ ck(
 await ev(`(() => {
   const input = document.querySelector('.topbar .search-box input')
   const desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), 'value')
-  desc.set.call(input, 'seekai')
+  desc.set.call(input, 'agentrouter')
   input.dispatchEvent(new Event('input', { bubbles: true }))
 })()`)
 await sleep(600)

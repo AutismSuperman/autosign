@@ -404,6 +404,7 @@ function mergeFailedSnapshot(accountId: string, next: QuotaSnapshot): QuotaSnaps
     ...next,
     available: prev.available ?? next.available,
     used: prev.used ?? next.used,
+    group: next.group ?? prev.group,
     todayUsed: prev.todayUsed ?? next.todayUsed,
     checkedToday: prev.checkedToday ?? next.checkedToday
   }
@@ -520,6 +521,7 @@ async function doStatusUnlocked(
     ok: snapshot.ok,
     available: snapshot.available,
     used: snapshot.used,
+    group: snapshot.group,
     checkedToday: snapshot.checkedToday,
     error: snapshot.error
   }
@@ -709,6 +711,7 @@ async function doCheckinUnlocked(
           ok: false,
           available: prev?.available,
           used: prev?.used,
+          group: prev?.group,
           error: result.message
         }
       })
@@ -806,11 +809,15 @@ async function doCheckinUnlocked(
   // 否则账号行仍显示上次成功的旧额度，看起来一切正常，实际早已失效。
   // 自动重建也失败时才需要人工登录，因此重建成功则不置位。
   if (!result.ok && isSessionExpired(result.message)) {
+    const prev = store.findAccount(accountId)?.lastStatus
     await patchAccount(accountId, {
       needsRelogin: true,
       lastStatus: {
         at: Date.now(),
         ok: false,
+        available: prev?.available,
+        used: prev?.used,
+        group: prev?.group,
         error: result.message
       }
     })

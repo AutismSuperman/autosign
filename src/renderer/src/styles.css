@@ -1321,6 +1321,11 @@ html.theme-switching *::after {
   font-weight: 600;
 }
 
+/* 账号行上的站点用户分组：用强调色与金额区分，一眼看出所在策略组 */
+.stat b.group-name {
+  color: var(--accent);
+}
+
 .account-actions {
   display: flex;
   gap: 6px;

@@ -38,7 +38,7 @@ const check = (name, ok, detail) => {
 }
 
 const a = accountPartition('agentrouter', '1837ad82-307b-47a2-8526-2366cf1086d5')
-const b = accountPartition('seekai', '1837ad82-307b-47a2-8526-2366cf1086d5')
+const b = accountPartition('justdowork', '1837ad82-307b-47a2-8526-2366cf1086d5')
 
 check('分区名带 persist: 前缀（可持久化）', a.startsWith('persist:'), a)
 check('同一站点同一账号分区稳定', a === accountPartition('agentrouter', '1837ad82-307b-47a2-8526-2366cf1086d5'))

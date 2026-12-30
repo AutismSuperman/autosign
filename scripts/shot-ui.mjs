@@ -26,18 +26,18 @@ const config = {
   version: 1,
   sites: [
     {
-      id: 'seekai',
-      name: 'SeekAI',
-      baseUrl: 'https://seekai.cc',
-      affUrl: 'https://seekai.cc/sign-up?aff=sxto',
-      mode: 'BUTTON',
+      id: 'agentrouter',
+      name: 'AgentRouter',
+      baseUrl: 'https://agentrouter.org',
+      affUrl: 'https://agentrouter.org/register?aff=nc7C',
+      mode: 'RELOGIN',
       kind: 'NEWAPI',
       provider: 'github',
-      note: 'New API 系，签到需 Turnstile',
+      note: '登录动作发放当日额度',
       accounts: [
         {
           id: 'a1',
-          siteId: 'seekai',
+          siteId: 'agentrouter',
           label: 'octocat',
           provider: 'github',
           createdAt: now - 30 * D,
@@ -46,7 +46,7 @@ const config = {
         },
         {
           id: 'a2',
-          siteId: 'seekai',
+          siteId: 'agentrouter',
           label: 'dev@example.com',
           provider: 'password',
           createdAt: now - 12 * D,
@@ -56,17 +56,17 @@ const config = {
       ]
     },
     {
-      id: 'kktoken',
-      name: 'KKtoken AI',
-      baseUrl: 'https://kktoken.cc',
+      id: 'justdowork',
+      name: 'JustDoWork',
+      baseUrl: 'https://api.justwoker.icu',
       mode: 'BUTTON',
       kind: 'NEWAPI',
       provider: 'linuxdo',
-      note: 'Claude Opus 4.8 / Claude Opus 5；有签到按钮',
+      note: '有签到按钮，需 Turnstile',
       accounts: [
         {
           id: 'a3',
-          siteId: 'kktoken',
+          siteId: 'justdowork',
           label: 'kk-user',
           provider: 'linuxdo',
           createdAt: now - 6 * D,
@@ -103,13 +103,13 @@ const config = {
 
 const logs = [
   { id: 'l1', at: now - 5 * 60_000, level: 'info', scope: '调度', message: '下次自动签到：22:05:00' },
-  { id: 'l2', at: now - 10 * 60_000, level: 'ok', scope: '签到', message: 'KKtoken AI / kk-user：签到成功 +$25', siteId: 'kktoken', accountId: 'a3' },
-  { id: 'l3', at: now - 12 * 60_000, level: 'ok', scope: '签到', message: 'SeekAI / octocat：签到成功 +$1', siteId: 'seekai', accountId: 'a1' },
-  { id: 'l4', at: now - H, level: 'err', scope: '额度', message: 'SeekAI / dev@example.com：刷新失败', detail: '401 会话过期，请重新登录', siteId: 'seekai', accountId: 'a2' },
-  { id: 'l5', at: now - 2 * H, level: 'warn', scope: '会话续期', message: 'SeekAI / dev@example.com：refresh cookie 失效，续期中止', siteId: 'seekai', accountId: 'a2' },
-  { id: 'l6', at: now - 3 * H, level: 'info', scope: '登录', message: 'SeekAI：GitHub OAuth 登录成功（octocat）', siteId: 'seekai', accountId: 'a1' },
-  { id: 'l7', at: now - 4 * H, level: 'info', scope: '探测', message: 'https://kktoken.cc：New API 系，签到按钮可用，Turnstile 已启用', siteId: 'kktoken' },
-  { id: 'l8', at: now - 5 * H, level: 'ok', scope: '人机验证', message: 'SeekAI：已取得验证令牌', siteId: 'seekai' }
+  { id: 'l2', at: now - 10 * 60_000, level: 'ok', scope: '签到', message: 'JustDoWork / kk-user：签到成功 +$25', siteId: 'justdowork', accountId: 'a3' },
+  { id: 'l3', at: now - 12 * 60_000, level: 'ok', scope: '签到', message: 'AgentRouter / octocat：签到成功 +$1', siteId: 'agentrouter', accountId: 'a1' },
+  { id: 'l4', at: now - H, level: 'err', scope: '额度', message: 'AgentRouter / dev@example.com：刷新失败', detail: '401 会话过期，请重新登录', siteId: 'agentrouter', accountId: 'a2' },
+  { id: 'l5', at: now - 2 * H, level: 'warn', scope: '会话续期', message: 'AgentRouter / dev@example.com：refresh cookie 失效，续期中止', siteId: 'agentrouter', accountId: 'a2' },
+  { id: 'l6', at: now - 3 * H, level: 'info', scope: '登录', message: 'AgentRouter：GitHub OAuth 登录成功（octocat）', siteId: 'agentrouter', accountId: 'a1' },
+  { id: 'l7', at: now - 4 * H, level: 'info', scope: '探测', message: 'https://api.justwoker.icu：New API 系，签到按钮可用，Turnstile 已启用', siteId: 'justdowork' },
+  { id: 'l8', at: now - 5 * H, level: 'ok', scope: '人机验证', message: 'AgentRouter：已取得验证令牌', siteId: 'agentrouter' }
 ]
 
 writeFileSync(join(userData, 'config.json'), JSON.stringify(config, null, 2))

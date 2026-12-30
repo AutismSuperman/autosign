@@ -77,7 +77,7 @@ function providerAuthorizeUrl(provider: AuthProvider, clientId: string, state: s
  * 因此这里统一用分区的 fetch，保证取 state 与兑换发生在同一个 Cookie 上下文。
  *
  * 端点形态随 New API 版本而变，实测：
- *   - 新版（seekai / kktoken / justwoker / agentrouter）：POST /api/oauth/state，
+ *   - 新版（justwoker / agentrouter 等）：POST /api/oauth/state，
  *     body 必须带 provider（缺省会返回 "Invalid parameters"），
  *     回包是 { data: { flow_token } } 或 data 直接是字符串
  *   - 部分站点只认 GET ?mode=login，未知 provider 时返回 400

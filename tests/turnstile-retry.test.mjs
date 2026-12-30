@@ -1,7 +1,7 @@
 /**
  * Turnstile 取令牌行为测试。
  *
- * 起因（用户现场）：kktoken 签到报「人机验证未通过：超时」，日志里却只有
+ * 起因（用户现场）：某站点签到报「人机验证未通过：超时」，日志里却只有
  * 一句笼统的失败，看不出隐藏窗口里到底发生了什么。
  *
  * 相关修复：
@@ -117,7 +117,7 @@ if (scriptMatch) {
   )
 
   /* ---- 需要人工交互 vs 普通超时：必须能分开 ----
-   * 现场（kktoken 3 个账号）：报「人机验证未通过（wait-timeout）」。
+   * 现场（3 个账号的站点）：报「人机验证未通过（wait-timeout）」。
    * appearance=interaction-only 下，Cloudflare 若判定本次必须人工点选，
    * 勾选框会显示在隐藏窗口里 —— 没人能点，脚本只能空等到 35 秒超时，
    * error-callback / timeout-callback 都不触发，于是落进 wait-timeout，
